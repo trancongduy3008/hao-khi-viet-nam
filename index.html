@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hào Khí Việt Nam - Triển Lãm Số</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Be+Vietnam+Pro:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root { --vang: #D4AF37; --do: #C8102E; --den: #0a0a0a; }
+
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--den); font-family: 'Be Vietnam Pro', sans-serif; color: white; overflow: hidden; }
+
+        /* INTRO */
+        #intro {
+            position: fixed; inset: 0; z-index: 1000;
+            background: radial-gradient(circle, #2a0505 0%, #0a0a0a 100%);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            transition: all 1s ease;
+        }
+        .intro-box h1 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--vang); margin-bottom: 10px; }
+        .btn-start {
+            margin-top: 30px; padding: 15px 40px; background: transparent;
+            border: 2px solid var(--vang); color: var(--vang); cursor: pointer;
+            font-size: 1.1rem; font-weight: 600; letter-spacing: 2px; transition: 0.3s;
+        }
+        .btn-start:hover { background: var(--vang); color: black; }
+
+        /* SLIDER */
+        .swiper { width: 100%; height: 100vh; }
+        .swiper-slide { display: flex; align-items: center; justify-content: center; background: #000; }
+        
+        .img-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+        .img-container img { 
+            max-width: 100%; max-height: 100%; object-fit: contain; 
+            transition: transform 8s ease; /* Hiệu ứng Ken Burns */
+        }
+        .swiper-slide-active img { transform: scale(1.1); }
+
+        /* MENU TABS */
+        .nav-overlay {
+            position: absolute; top: 20px; left: 0; right: 0; z-index: 100;
+            display: flex; justify-content: center; gap: 10px; pointer-events: none;
+        }
+        .tab-btn {
+            pointer-events: auto; padding: 10px 20px; background: rgba(0,0,0,0.6);
+            border: 1px solid var(--vang); color: white; cursor: pointer;
+            font-family: 'Playfair Display', serif; font-size: 0.9rem; transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--do); border-color: var(--do); }
+
+        /* MUSIC */
+        .music-btn {
+            position: fixed; bottom: 20px; right: 20px; z-index: 100;
+            width: 45px; height: 45px; border-radius: 50%; background: rgba(0,0,0,0.6);
+            border: 1px solid var(--vang); color: var(--vang); cursor: pointer; font-size: 20px;
+        }
+
+        /* PAGINATION CUSTOM */
+        .swiper-pagination-bullet { background: var(--vang) !important; opacity: 0.5; }
+        .swiper-pagination-bullet-active { opacity: 1; transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <div class="intro-box">
+            <div style="font-size: 60px; color: var(--vang);">★</div>
+            <h1>HÀO KHÍ VIỆT NAM</h1>
+            <p style="letter-spacing: 5px; opacity: 0.8;">TRIỂN LÃM ẢNH LỊCH SỬ & TƯ TƯỞNG</p>
+            <button class="btn-start" onclick="start()">KHÁM PHÁ NGAY</button>
+        </div>
+    </div>
+
+    <div class="nav-overlay">
+        <button class="tab-btn active" onclick="switchTab(0)">SỰ KIỆN LỊCH SỬ</button>
+        <button class="tab-btn" onclick="switchTab(1)">TƯ TƯỞNG HỒ CHÍ MINH</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <!-- Bạn có thể thay link nhạc MP3 hào hùng khác vào đây -->
+        <source src="https://files.catbox.moe/tqas2y.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" onclick="toggleMusic()">♫</button>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper" id="slide-wrapper"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // --- DÁN 20 MÃ ID ẢNH CỦA BẠN VÀO ĐÂY ---
+        const gallery = [
+            {
+                name: "Sự kiện lịch sử",
+                ids: [
+                    "1GIyrM-nhusNyioCXISOHvYIfVS3K7J0S", "1QFXepIwtPopH0u2TTRZhjVEEE5sbMReG", "1M1daTEOKkwxL4icORn_P0JjSarUyDhmJ", "1aAYxboYOIEtrLusKYaQFAy3q8L-a2uVs", "14uKYdYkYHQkwG1c22PcMCYv-sgRMZFNw",
+                    "1VWgBjwB-xyc-cF-Xhqbn6Ow4Wr6uQ--T", "1yzh3mWe2NA58KlabIvwQWmp8DvNbw24g", "1ZvDB_8XMD8UdO9bNJ4-vcbJ5_kT2LZEz", "1Q5L8yiH5Hq_ncb3afX0XuVBpDjzrR627", "1VC0YD2E5oGc6ti7rM03Q7Og_jbftlvNv", "1X-5TamkNWTgeUMOVMtNx6Uicf4quOKPg"
+                ]
+            },
+            {
+                name: "Tư tưởng Hồ Chí Minh",
+                ids: [
+                    "1jrULB_ecVCu8GroFWc7TXBIqQc1bd1ds", "1EZovRmlFg9TkD9t6v1LBf5MkduaAe0LW", "1omsj2K243PRuYs41Y9VgN81lid4lhMg5", "10e63VOIFHkKpr5CT7Xvj8XhBCM-LOK6O", "1GEyqj_N-TawHMIdzSeuRVAs99jzY8rha",
+                    "1umjJtfVS68A5eQtnQLiCSoiYg4OARxOn", "1ArEeS6rlT_RsWIIuZusPw41MnamR1gHZ", "1YwfnaKyGMIfJgWjijViqldn12re9HPCT", "12Y_cV8UqNRwd8y-MBiRekVDOypvTt-Go", "1jDJ85NL2mOGKItXPBSy7UsPE_a3HLlIJ", "1eagPYquRnnAyJI_KKYiPD40TTnvroA-1"
+                ]
+            }
+        ];
+
+        let swiper;
+
+        function renderSlides(catIdx) {
+            const wrapper = document.getElementById('slide-wrapper');
+            wrapper.innerHTML = '';
+            gallery[catIdx].ids.forEach(id => {
+                const imgUrl = `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+                wrapper.innerHTML += `
+                    <div class="swiper-slide">
+                        <div class="img-container">
+                            <img src="${imgUrl}" alt="Hào khí Việt Nam">
+                        </div>
+                    </div>`;
+            });
+            if (swiper) swiper.destroy();
+            initSwiper();
+        }
+
+        function initSwiper() {
+            swiper = new Swiper(".mySwiper", {
+                effect: "fade",
+                fadeEffect: { crossFade: true },
+                loop: true,
+                speed: 2000,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                pagination: { el: ".swiper-pagination", clickable: true },
+            });
+        }
+
+        function switchTab(idx) {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+            renderSlides(idx);
+        }
+
+        function start() {
+            document.getElementById('intro').style.opacity = '0';
+            document.getElementById('bgMusic').play();
+            setTimeout(() => {
+                document.getElementById('intro').style.display = 'none';
+                renderSlides(0);
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            const m = document.getElementById('bgMusic');
+            m.paused ? m.play() : m.pause();
+        }
+    </script>
+</body>
+</html>
